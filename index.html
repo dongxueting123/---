@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>商户申请开通</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .manager-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .manager-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0 auto 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .manager-name {
+            text-align: center;
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 16px;
+            letter-spacing: 2px;
+        }
+
+        .manager-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            padding: 10px 14px;
+            background: #f5f7fa;
+            border-radius: 10px;
+            font-size: 15px;
+            color: #555;
+        }
+
+        .contact-item svg {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            color: #667eea;
+        }
+
+        .contact-item a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+
+        .form-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .form-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 8px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .form-input.error {
+            border-color: #ff4757;
+        }
+
+        .form-input.success {
+            border-color: #2ed573;
+        }
+
+        .error-message {
+            color: #ff4757;
+            font-size: 12px;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .success-message {
+            color: #2ed573;
+            font-size: 12px;
+            margin-top: 6px;
+            display: none;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 8px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .submit-btn.loading {
+            position: relative;
+        }
+
+        .submit-btn.loading::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 0.8s linear infinite;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        @keyframes spin {
+            to { transform: translateY(-50%) rotate(360deg); }
+        }
+
+        .success-container {
+            display: none;
+            text-align: center;
+            padding: 40px 24px;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: #2ed573;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: #fff;
+        }
+
+        .success-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 12px;
+        }
+
+        .success-desc {
+            font-size: 14px;
+            color: #666;
+            line-height: 1.6;
+        }
+
+        .error-toast {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ff4757;
+            color: #fff;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-size: 14px;
+            display: none;
+            z-index: 1000;
+            animation: fadeInUp 0.3s ease;
+        }
+
+        .error-toast.show {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateX(-50%) translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(-50%) translateY(0);
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 12px;
+            }
+
+            .manager-card,
+            .form-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="manager-card" id="managerCard">
+            <div class="manager-avatar" id="avatar">经</div>
+            <div class="manager-name" id="managerName">商户经理</div>
+            <div class="manager-contact">
+                <div class="contact-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    <span>电话：<a href="tel:" id="phoneLink">--</a></span>
+                </div>
+                <div class="contact-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
+                    </svg>
+                    <span>微信号：<span id="wechat">--</span></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <div class="success-container" id="successContainer">
+                <div class="success-icon">✓</div>
+                <div class="success-title">提交成功！</div>
+                <div class="success-desc">感谢您的申请，我们的商户经理将在24小时内与您联系。</div>
+            </div>
+
+            <form id="applyForm" novalidate>
+                <div class="form-title">申请开通</div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="shopName">店名 <span style="color:#ff4757">*</span></label>
+                    <input type="text" id="shopName" name="shopName" class="form-input" placeholder="请输入店铺名称" maxlength="50">
+                    <div class="error-message" id="shopNameError">请输入店名</div>
+                    <div class="success-message" id="shopNameSuccess">✓ 格式正确</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="contactName">联系人姓名 <span style="color:#ff4757">*</span></label>
+                    <input type="text" id="contactName" name="contactName" class="form-input" placeholder="请输入联系人姓名" maxlength="20">
+                    <div class="error-message" id="contactNameError">请输入联系人姓名</div>
+                    <div class="success-message" id="contactNameSuccess">✓ 格式正确</div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="contactPhone">电话 <span style="color:#ff4757">*</span></label>
+                    <input type="tel" id="contactPhone" name="contactPhone" class="form-input" placeholder="请输入手机号码" maxlength="11">
+                    <div class="error-message" id="contactPhoneError">请输入正确的手机号格式</div>
+                    <div class="success-message" id="contactPhoneSuccess">✓ 手机号格式正确</div>
+                </div>
+
+                <button type="submit" class="submit-btn" id="submitBtn">提交申请</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="error-toast" id="errorToast"></div>
+
+    <script>
+        const managers = {
+            'dong': { name: '董经理', phone: '13272484457', wechat: '13272484457' },
+            'liu': { name: '刘经理', phone: '18955177895', wechat: 'Aqing_312' },
+            'li': { name: '李经理', phone: '17621156557', wechat: '1154096563' },
+            'zhou1': { name: '周经理', phone: '15606905599', wechat: 'zhou362656' },
+            'wang': { name: '王经理', phone: '18856788699', wechat: 'whahjzcl' },
+            'zhou2': { name: '周经理', phone: '18755110006', wechat: 'zhouhb448' }
+        };
+
+        const defaultManager = { name: '商户经理', phone: '13272484457', wechat: '13272484457' };
+
+        function getQueryParam(name) {
+            const urlParams = new URLSearchParams(window.location.search);
+            return urlParams.get(name);
+        }
+
+        function loadManagerInfo() {
+            const managerId = getQueryParam('m');
+            const manager = managers[managerId] || defaultManager;
+            
+            document.getElementById('avatar').textContent = manager.name.charAt(0);
+            document.getElementById('managerName').textContent = manager.name;
+            document.getElementById('phoneLink').textContent = manager.phone;
+            document.getElementById('phoneLink').href = 'tel:' + manager.phone;
+            document.getElementById('wechat').textContent = manager.wechat;
+            
+            sessionStorage.setItem('currentManager', JSON.stringify(manager));
+        }
+
+        function validatePhone(phone) {
+            const regex = /^1[3-9]\d{9}$/;
+            return regex.test(phone);
+        }
+
+        function validateField(fieldId, errorId, successId, validator, required = true) {
+            const field = document.getElementById(fieldId);
+            const errorMsg = document.getElementById(errorId);
+            const successMsg = document.getElementById(successId);
+            const value = field.value.trim();
+            
+            if (required && !value) {
+                field.classList.remove('success');
+                field.classList.add('error');
+                errorMsg.classList.add('show');
+                successMsg.classList.remove('show');
+                return false;
+            }
+            
+            if (value && validator && !validator(value)) {
+                field.classList.remove('success');
+                field.classList.add('error');
+                errorMsg.classList.add('show');
+                successMsg.classList.remove('show');
+                return false;
+            }
+            
+            if (value) {
+                field.classList.remove('error');
+                field.classList.add('success');
+                errorMsg.classList.remove('show');
+                successMsg.classList.add('show');
+            } else {
+                field.classList.remove('error', 'success');
+                errorMsg.classList.remove('show');
+                successMsg.classList.remove('show');
+            }
+            return true;
+        }
+
+        function validateForm() {
+            const shopNameValid = validateField('shopName', 'shopNameError', 'shopNameSuccess');
+            const contactNameValid = validateField('contactName', 'contactNameError', 'contactNameSuccess');
+            const contactPhoneValid = validateField('contactPhone', 'contactPhoneError', 'contactPhoneSuccess', validatePhone);
+            
+            return shopNameValid && contactNameValid && contactPhoneValid;
+        }
+
+        function showError(message) {
+            const toast = document.getElementById('errorToast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        async function submitForm(e) {
+            e.preventDefault();
+            
+            if (!validateForm()) {
+                showError('请检查表单填写是否正确');
+                return;
+            }
+
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.classList.add('loading');
+            submitBtn.textContent = '提交中...';
+
+            const managerData = JSON.parse(sessionStorage.getItem('currentManager')) || defaultManager;
+            
+            const formData = {
+                manager: managerData.phone,
+                shopName: document.getElementById('shopName').value.trim(),
+                contactName: document.getElementById('contactName').value.trim(),
+                phone: document.getElementById('contactPhone').value.trim()
+            };
+
+            try {
+                const response = await fetch('admin/stats/merch-active-stats', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(formData)
+                });
+
+                if (!response.ok) {
+                    throw new Error('服务器暂时无法处理请求');
+                }
+
+                const result = await response.json();
+                
+                document.getElementById('applyForm').style.display = 'none';
+                document.getElementById('successContainer').style.display = 'block';
+                
+            } catch (error) {
+                if (error.message.includes('Failed to fetch')) {
+                    showError('网络连接失败，请检查网络后重试');
+                } else {
+                    showError(error.message);
+                }
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('loading');
+                submitBtn.textContent = '提交申请';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadManagerInfo();
+
+            const form = document.getElementById('applyForm');
+            form.addEventListener('submit', submitForm);
+
+            document.getElementById('shopName').addEventListener('input', () => {
+                validateField('shopName', 'shopNameError', 'shopNameSuccess');
+            });
+
+            document.getElementById('contactName').addEventListener('input', () => {
+                validateField('contactName', 'contactNameError', 'contactNameSuccess');
+            });
+
+            document.getElementById('contactPhone').addEventListener('input', () => {
+                validateField('contactPhone', 'contactPhoneError', 'contactPhoneSuccess', validatePhone);
+            });
+        });
+    </script>
+</body>
+</html>
